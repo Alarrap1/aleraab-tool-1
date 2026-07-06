@@ -2008,6 +2008,171 @@ input[type="number"] { -moz-appearance: textfield; }
 .day-type-btn__label { font-size: 13px; font-weight: 600; color: var(--txt-2); }
 .day-type-btn--active .day-type-btn__label { color: var(--accent); }
 
+/* ══════════════════════════════════════════
+   HOME DASHBOARD — REDESIGN
+══════════════════════════════════════════ */
+
+/* Hero */
+.home-hero {
+  background: linear-gradient(145deg, var(--bg-2) 0%, #16161f 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.home-hero__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
+}
+.home-hero__greeting .hero-label {
+  font-size: 13px;
+  color: var(--txt-4);
+  margin: 0 0 2px;
+  font-weight: 400;
+}
+.home-hero__greeting .hero-name {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--txt-1);
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* streak pill */
+.streak-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(200,255,71,.12);
+  border: 1px solid rgba(200,255,71,.25);
+  border-radius: 999px;
+  padding: 5px 12px 5px 10px;
+  cursor: default;
+}
+.streak-pill .streak-fire { font-size: 16px; line-height: 1; }
+.streak-pill .streak-num  { font-size: 18px; font-weight: 800; color: var(--accent); line-height: 1; }
+.streak-pill .streak-lbl  { font-size: 11px; color: var(--txt-3); font-weight: 500; }
+
+/* hero today card */
+.hero-today-card {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.hero-today-card__label {
+  font-size: 11px;
+  color: var(--txt-4);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-today-card__name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--txt-1);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.btn-start-hero {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: #0C0C10;
+  border: none;
+  border-radius: var(--r-md);
+  padding: 8px 14px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity var(--t-fast);
+}
+.btn-start-hero:hover { opacity: .88; }
+
+/* week strip block */
+.home-week-block {
+  margin-bottom: var(--sp-4);
+}
+
+/* stats row — horizontal scroll on mobile */
+.home-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 3px; height: 100%;
+  background: var(--border-2);
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+}
+.stat-card--accent::before { background: var(--accent); }
+.stat-card--pr::before     { background: var(--warning); }
+
+.stat-card__icon { font-size: 18px; margin-bottom: 2px; }
+.stat-card__val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--txt-1);
+  line-height: 1.1;
+}
+.stat-card--accent .stat-card__val { color: var(--accent); }
+.stat-card__lbl {
+  font-size: 11px;
+  color: var(--txt-4);
+  font-weight: 500;
+}
+.stat-card__sub {
+  font-size: 11px;
+  color: var(--txt-3);
+}
+
+/* smart-tip (compact) */
+.smart-tip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: rgba(200,255,71,.07);
+  border: 1px solid rgba(200,255,71,.2);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.smart-tip__icon { font-size: 20px; flex-shrink: 0; }
+.smart-tip__body { flex: 1; min-width: 0; }
+.smart-tip__text { font-size: 13px; color: var(--txt-2); margin: 0; font-weight: 500; }
+.smart-tip__close {
+  background: none; border: none; color: var(--txt-4); cursor: pointer;
+  font-size: 16px; padding: 2px; flex-shrink: 0;
+}
+
 </style>
 </head>
 <body>
@@ -2044,91 +2209,87 @@ input[type="number"] { -moz-appearance: textfield; }
     ════════════════════════════════════════════ -->
     <section id="pg-home" class="page active">
 
-      <!-- بطل الترحيب -->
+      <!-- Hero -->
       <div class="home-hero">
         <div class="home-hero__top">
-          <div>
-            <p class="hero-label">مرحباً،</p>
+          <div class="home-hero__greeting">
+            <p class="hero-label">يلا نتدرب،</p>
             <h1 class="hero-name" id="hero-name">أحمد</h1>
           </div>
-          <div class="streak-badge" id="hero-streak" title="أيام متتالية">
-            <span class="streak-num" id="streak-num">7</span>
+          <div class="streak-pill" id="hero-streak" title="أيام متتالية">
             <span class="streak-fire">🔥</span>
+            <span class="streak-num" id="streak-num">7</span>
+            <span class="streak-lbl">يوم</span>
           </div>
         </div>
-        <div class="hero-today" id="hero-today">
-          <span class="today-label">تمرين اليوم</span>
-          <span class="today-name" id="today-workout-name">Push — الصدر والأكتاف</span>
-        </div>
-        <button class="btn-primary btn-xl" id="btn-start-workout">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
-          ابدأ التمرين
-        </button>
-      </div>
 
-      <!-- إحصائيات سريعة -->
-      <div class="home-stats-grid">
-        <div class="stat-tile stat-tile--primary">
-          <div class="stat-tile__val" id="week-sessions">4</div>
-          <div class="stat-tile__lbl">تمارين هذا الأسبوع</div>
-          <div class="stat-tile__sub" id="week-goal-sub">من هدف 5</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-tile__val" id="week-volume">12,400</div>
-          <div class="stat-tile__lbl">كجم حجم تدريب</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-tile__val" id="last-weight">82.5</div>
-          <div class="stat-tile__lbl">آخر وزن مسجّل</div>
-          <div class="stat-tile__sub">كجم</div>
-        </div>
-        <div class="stat-tile stat-tile--pr">
-          <div class="stat-tile__val" id="latest-pr-val">120</div>
-          <div class="stat-tile__lbl" id="latest-pr-lbl">سكوات — رقم شخصي</div>
-          <div class="stat-tile__sub">كجم</div>
+        <!-- تمرين اليوم -->
+        <div class="hero-today-card">
+          <div class="hero-today-card__label">تمرين اليوم</div>
+          <div class="hero-today-card__name" id="today-workout-name">Push — الصدر والأكتاف</div>
+          <button class="btn-start-hero" id="btn-start-workout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            ابدأ دلوقتي
+          </button>
         </div>
       </div>
 
-      <!-- شريط التقدم الأسبوعي -->
-      <div class="section-block">
-        <div class="section-hd">
-          <h2 class="section-title">الأسبوع الحالي</h2>
-          <span class="section-link" data-nav="history">عرض الكل</span>
-        </div>
-        <div class="week-days" id="week-days-strip">
-          <!-- يُملأ بالـJS -->
-        </div>
-      </div>
-
-      <!-- العضلات المدرّبة -->
-      <div class="section-block">
-        <div class="section-hd">
-          <h2 class="section-title">العضلات المدرّبة مؤخراً</h2>
-        </div>
-        <div class="muscle-chips" id="muscle-chips">
-          <!-- يُملأ بالـJS -->
-        </div>
-      </div>
-
-      <!-- الهدف الأساسي -->
-      <div class="section-block" id="home-goal-block">
-        <div class="section-hd">
-          <h2 class="section-title">الهدف الأساسي</h2>
-          <span class="section-link" data-nav="goals">إدارة الأهداف</span>
-        </div>
-        <div class="goal-summary-card" id="home-goal-card">
-          <!-- يُملأ بالـJS -->
-        </div>
-      </div>
-
-      <!-- اقتراح ذكي -->
+      <!-- اقتراح ذكي (أعلى) -->
       <div class="smart-tip" id="smart-tip" hidden>
         <div class="smart-tip__icon">💡</div>
         <div class="smart-tip__body">
           <p class="smart-tip__text" id="smart-tip-text"></p>
-          <small class="smart-tip__note">اقتراح إرشادي وليس بديلاً عن المدرب أو الطبيب</small>
         </div>
         <button class="smart-tip__close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <!-- شريط الأسبوع -->
+      <div class="home-week-block">
+        <div class="section-hd">
+          <h2 class="section-title">الأسبوع</h2>
+          <span class="section-link" onclick="navigate('history')">السجل</span>
+        </div>
+        <div class="week-days" id="week-days-strip"></div>
+      </div>
+
+      <!-- إحصائيات -->
+      <div class="home-stats-row">
+        <div class="stat-card stat-card--accent">
+          <div class="stat-card__val" id="week-sessions">0</div>
+          <div class="stat-card__lbl">تمارين الأسبوع</div>
+          <div class="stat-card__sub" id="week-goal-sub">من هدف 3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__val" id="week-volume">0</div>
+          <div class="stat-card__lbl">كجم حجم التدريب</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__val" id="last-weight">--</div>
+          <div class="stat-card__lbl">وزنك الأخير</div>
+          <div class="stat-card__sub">كجم</div>
+        </div>
+        <div class="stat-card stat-card--pr">
+          <div class="stat-card__icon">🏆</div>
+          <div class="stat-card__val" id="latest-pr-val">--</div>
+          <div class="stat-card__lbl" id="latest-pr-lbl">رقمك الشخصي</div>
+        </div>
+      </div>
+
+      <!-- الهدف -->
+      <div class="section-block" id="home-goal-block">
+        <div class="section-hd">
+          <h2 class="section-title">هدفك</h2>
+          <span class="section-link" onclick="navigate('goals')">إدارة</span>
+        </div>
+        <div class="goal-summary-card" id="home-goal-card"></div>
+      </div>
+
+      <!-- العضلات -->
+      <div class="section-block">
+        <div class="section-hd">
+          <h2 class="section-title">آخر ما اشتغلت عليه</h2>
+        </div>
+        <div class="muscle-chips" id="muscle-chips"></div>
       </div>
 
     </section>
@@ -3152,31 +3313,31 @@ input[type="number"] { -moz-appearance: textfield; }
 
 // ── EXERCISE LIBRARY DATA ──────────────────────────────────
 const EXERCISES_DB = [
-  { id:'ex1',  name:'ضغط صدر بالبار',      nameEn:'Bench Press',          muscle:'chest',     equipment:'barbell',   difficulty:'intermediate', icon:'🏋️', steps:['استلقِ على المقعد المسطح، الظهر مستوٍ.','أمسك البار بعرض أوسع قليلاً من الكتف.','أنزل البار ببطء حتى يلامس الصدر.','ادفع البار للأعلى بشكل انفجاري.'], muscles:['الصدر الكبير','الأكتاف الأمامية','الترايسبس'] },
-  { id:'ex2',  name:'ضغط صدر بالدمبل',    nameEn:'Dumbbell Bench Press', muscle:'chest',     equipment:'dumbbell',  difficulty:'intermediate', icon:'💪', steps:['استلقِ ممسكاً الدمبل على مستوى الصدر.','ادفع الدمبل للأعلى حتى يمتد الذراعان.','أنزل ببطء مع إحساس بالتمدد.'], muscles:['الصدر الكبير','الترايسبس'] },
-  { id:'ex3',  name:'ضغط صدر مائل بالبار', nameEn:'Incline Bench Press',  muscle:'chest',     equipment:'barbell',   difficulty:'intermediate', icon:'📐', steps:['اضبط المقعد على زاوية 30-45 درجة.','أمسك البار وأنزله نحو الجزء العلوي من الصدر.','ادفع للأعلى مع تقريب عضلات الصدر.'], muscles:['الصدر العلوي','الأكتاف'] },
-  { id:'ex4',  name:'فتحة صدر بالدمبل',   nameEn:'Dumbbell Fly',         muscle:'chest',     equipment:'dumbbell',  difficulty:'beginner',     icon:'🦋', steps:['استلقِ ممسكاً الدمبل فوق الصدر.','أبعد الذراعين للجانب مع انحناء طفيف في الكوع.','أعِد الذراعين للوضع الابتدائي.'], muscles:['الصدر الكبير'] },
-  { id:'ex5',  name:'سحب علوي بالبار',    nameEn:'Pull-up',              muscle:'back',      equipment:'bodyweight', difficulty:'intermediate', icon:'🔝', steps:['أمسك العارضة بعرض الكتف.','اشد جسمك للأعلى حتى يتجاوز الذقن العارضة.','أنزل ببطء.'], muscles:['عضلة العريضة','ثنائية العضد'] },
-  { id:'ex6',  name:'سحب بالكيبل',        nameEn:'Lat Pulldown',         muscle:'back',      equipment:'cable',     difficulty:'beginner',     icon:'⬇️', steps:['اجلس وأمسك البار بعرض الكتف.','اشد البار نحو الصدر مع انحناء طفيف للخلف.','أعِد البار ببطء.'], muscles:['عضلة العريضة','ثنائية العضد'] },
-  { id:'ex7',  name:'تجديف ببار',         nameEn:'Barbell Row',          muscle:'back',      equipment:'barbell',   difficulty:'intermediate', icon:'🚣', steps:['انحنِ للأمام بزاوية 45 درجة.','اشد البار نحو البطن.','أعِد البطيء مع إحساس بالتمدد.'], muscles:['العضلة ذات الرأسين','المنحوتة','الخطافية'] },
-  { id:'ex8',  name:'تجديف بالدمبل أحادي',nameEn:'Single Arm Row',       muscle:'back',      equipment:'dumbbell',  difficulty:'beginner',     icon:'💪', steps:['ضع ركبة ويداً على المقعد.','اشد الدمبل نحو الخصر.','ركّز على العضلة.'], muscles:['العضلة العريضة','المعيّنية'] },
-  { id:'ex9',  name:'ضغط كتف بالبار',     nameEn:'Overhead Press',       muscle:'shoulders', equipment:'barbell',   difficulty:'intermediate', icon:'🏆', steps:['أمسك البار عند مستوى الكتف.','ادفع البار للأعلى حتى يمتد الذراعان.','أنزل ببطء.'], muscles:['الكتف الأمامية','الجانبية','الترايسبس'] },
-  { id:'ex10', name:'ضغط كتف بالدمبل',   nameEn:'Dumbbell Shoulder Press',muscle:'shoulders',equipment:'dumbbell',  difficulty:'beginner',     icon:'💪', steps:['أمسك الدمبل على مستوى الأذن.','ادفع للأعلى حتى يلتقي الدمبلان.','أنزل ببطء.'], muscles:['الأكتاف','الترايسبس'] },
-  { id:'ex11', name:'رفع جانبي بالدمبل', nameEn:'Lateral Raise',        muscle:'shoulders', equipment:'dumbbell',  difficulty:'beginner',     icon:'↔️', steps:['أمسك الدمبل بجانبك.','ارفع الذراعين للجانب حتى مستوى الكتف.','أنزل ببطء.'], muscles:['الكتف الجانبية'] },
-  { id:'ex12', name:'بايسبس بالبار',      nameEn:'Barbell Curl',         muscle:'biceps',    equipment:'barbell',   difficulty:'beginner',     icon:'💪', steps:['أمسك البار بعرض الكتف، الراحتان للأعلى.','اثنِ المرفق لأعلى.','أنزل ببطء.'], muscles:['ثنائية العضد'] },
-  { id:'ex13', name:'بايسبس بالدمبل',    nameEn:'Dumbbell Curl',        muscle:'biceps',    equipment:'dumbbell',  difficulty:'beginner',     icon:'💪', steps:['أمسك الدمبل بيد واحدة.','اثنِ المرفق ببطء.','دوّر المعصم لأعلى عند الذروة.'], muscles:['ثنائية العضد','العضلة العضدية'] },
-  { id:'ex14', name:'ترايسبس بالكيبل',   nameEn:'Cable Tricep Pushdown', muscle:'triceps',   equipment:'cable',     difficulty:'beginner',     icon:'🔻', steps:['أمسك البار بعرض الكتف.','اثنِ المرفق حتى يمتد الذراع.','أعِد ببطء.'], muscles:['ثلاثية العضد'] },
-  { id:'ex15', name:'ترايسبس بالدمبل',   nameEn:'Overhead Tricep Ext.', muscle:'triceps',   equipment:'dumbbell',  difficulty:'beginner',     icon:'🔼', steps:['ارفع الدمبل فوق الرأس.','أنزل الدمبل خلف الرأس.','ارفع ببطء.'], muscles:['ثلاثية العضد'] },
-  { id:'ex16', name:'سكوات بالبار',       nameEn:'Barbell Squat',        muscle:'legs',      equipment:'barbell',   difficulty:'intermediate', icon:'🦵', steps:['ضع البار على الأكتاف.','انحنِ الركبتين حتى تتوازى الأفخاذ مع الأرض.','ادفع للأعلى.'], muscles:['الرباعية','المؤخرة','أوتار الركبة'] },
-  { id:'ex17', name:'ديدليفت',            nameEn:'Deadlift',             muscle:'back',      equipment:'barbell',   difficulty:'advanced',     icon:'⚡', steps:['قف أمام البار، القدمان بعرض الكتف.','انحنِ وأمسك البار.','ارفع البار مع تثبيت الظهر.'], muscles:['أسفل الظهر','المؤخرة','الرباعية','أوتار الركبة'] },
-  { id:'ex18', name:'لانج بالدمبل',       nameEn:'Dumbbell Lunge',       muscle:'legs',      equipment:'dumbbell',  difficulty:'beginner',     icon:'🚶', steps:['أمسك الدمبل بجانبك.','خطوة للأمام مع انخفاض الركبة.','ادفع للخلف.'], muscles:['الرباعية','المؤخرة'] },
-  { id:'ex19', name:'ليج برس',            nameEn:'Leg Press',            muscle:'legs',      equipment:'machine',   difficulty:'beginner',     icon:'🦵', steps:['اجلس على جهاز الليج برس.','ادفع بالقدمين.','أعِد ببطء.'], muscles:['الرباعية','المؤخرة'] },
-  { id:'ex20', name:'رفع أكعاب',          nameEn:'Calf Raise',           muscle:'legs',      equipment:'bodyweight', difficulty:'beginner',    icon:'👟', steps:['قف على حافة مرتفعة.','ارتفع على رؤوس الأصابع.','أنزل ببطء.'], muscles:['عضلة الساق الخلفية'] },
-  { id:'ex21', name:'بطن علوي',           nameEn:'Crunch',               muscle:'core',      equipment:'bodyweight', difficulty:'beginner',    icon:'🔄', steps:['استلقِ على ظهرك.','ارفع كتفيك عن الأرض.','أنزل ببطء.'], muscles:['عضلة البطن المستقيمة'] },
-  { id:'ex22', name:'بلانك',              nameEn:'Plank',                muscle:'core',      equipment:'bodyweight', difficulty:'beginner',    icon:'📏', steps:['استلقِ على بطنك.','ارفع جسمك على المرفقين والأصابع.','ثبّت الجسم مستقيماً.'], muscles:['عضلة البطن العميقة','أسفل الظهر'] },
-  { id:'ex23', name:'دراجة ثابتة',        nameEn:'Stationary Bike',      muscle:'cardio',    equipment:'machine',   difficulty:'beginner',     icon:'🚴', steps:['اضبط المقعد.','ابدأ بسرعة متوسطة.','حافظ على ثبات الجذع.'], muscles:['القلب والأوعية الدموية','الرجلان'] },
-  { id:'ex24', name:'جري على الحزام',     nameEn:'Treadmill Run',        muscle:'cardio',    equipment:'machine',   difficulty:'beginner',     icon:'🏃', steps:['ابدأ بالمشي ثم ارفع السرعة.','حافظ على وضعية سليمة.','تنفس بانتظام.'], muscles:['القلب','الرجلان'] },
-  { id:'ex25', name:'روماني ديدليفت',     nameEn:'Romanian Deadlift',    muscle:'legs',      equipment:'barbell',   difficulty:'intermediate', icon:'🔃', steps:['أمسك البار أمامك.','انحنِ للأمام مع إبقاء الظهر مستقيماً.','أعِد للوقوف.'], muscles:['أوتار الركبة','المؤخرة'] },
+  { id:'ex1',  name:'بنش برس | Bench Press',          nameEn:'Bench Press',          muscle:'chest',     equipment:'barbell',   difficulty:'intermediate', icon:'🏋️', steps:['استلقِ على المقعد المسطح، الظهر مستوٍ.','أمسك البار بعرض أوسع قليلاً من الكتف.','أنزل البار ببطء حتى يلامس الصدر.','ادفع البار للأعلى بشكل انفجاري.'], muscles:['الصدر الكبير','الأكتاف الأمامية','الترايسبس'] },
+  { id:'ex2',  name:'دمبل برس | Dumbbell Press',       nameEn:'Dumbbell Bench Press', muscle:'chest',     equipment:'dumbbell',  difficulty:'intermediate', icon:'💪', steps:['استلقِ ممسكاً الدمبل على مستوى الصدر.','ادفع الدمبل للأعلى حتى يمتد الذراعان.','أنزل ببطء مع إحساس بالتمدد.'], muscles:['الصدر الكبير','الترايسبس'] },
+  { id:'ex3',  name:'إنكلاين بنش برس | Incline Press', nameEn:'Incline Bench Press',  muscle:'chest',     equipment:'barbell',   difficulty:'intermediate', icon:'📐', steps:['اضبط المقعد على زاوية 30-45 درجة.','أمسك البار وأنزله نحو الجزء العلوي من الصدر.','ادفع للأعلى مع تقريب عضلات الصدر.'], muscles:['الصدر العلوي','الأكتاف'] },
+  { id:'ex4',  name:'فلاي / فتحة الصدر | Fly',         nameEn:'Dumbbell Fly',         muscle:'chest',     equipment:'dumbbell',  difficulty:'beginner',     icon:'🦋', steps:['استلقِ ممسكاً الدمبل فوق الصدر.','أبعد الذراعين للجانب مع انحناء طفيف في الكوع.','أعِد الذراعين للوضع الابتدائي.'], muscles:['الصدر الكبير'] },
+  { id:'ex5',  name:'عقلة / بول أب | Pull-up',         nameEn:'Pull-up',              muscle:'back',      equipment:'bodyweight', difficulty:'intermediate', icon:'🔝', steps:['أمسك العارضة بعرض الكتف.','اشد جسمك للأعلى حتى يتجاوز الذقن العارضة.','أنزل ببطء.'], muscles:['عضلة العريضة','ثنائية العضد'] },
+  { id:'ex6',  name:'لات بول داون | Lat Pulldown',     nameEn:'Lat Pulldown',         muscle:'back',      equipment:'cable',     difficulty:'beginner',     icon:'⬇️', steps:['اجلس وأمسك البار بعرض الكتف.','اشد البار نحو الصدر مع انحناء طفيف للخلف.','أعِد البار ببطء.'], muscles:['عضلة العريضة','ثنائية العضد'] },
+  { id:'ex7',  name:'رويينج بالبار | Barbell Row',     nameEn:'Barbell Row',          muscle:'back',      equipment:'barbell',   difficulty:'intermediate', icon:'🚣', steps:['انحنِ للأمام بزاوية 45 درجة.','اشد البار نحو البطن.','أعِد البطيء مع إحساس بالتمدد.'], muscles:['العضلة ذات الرأسين','المنحوتة','الخطافية'] },
+  { id:'ex8',  name:'رويينج بدمبل | Single Row',       nameEn:'Single Arm Row',       muscle:'back',      equipment:'dumbbell',  difficulty:'beginner',     icon:'💪', steps:['ضع ركبة ويداً على المقعد.','اشد الدمبل نحو الخصر.','ركّز على العضلة.'], muscles:['العضلة العريضة','المعيّنية'] },
+  { id:'ex9',  name:'أوفر هيد برس | Overhead Press',   nameEn:'Overhead Press',       muscle:'shoulders', equipment:'barbell',   difficulty:'intermediate', icon:'🏆', steps:['أمسك البار عند مستوى الكتف.','ادفع البار للأعلى حتى يمتد الذراعان.','أنزل ببطء.'], muscles:['الكتف الأمامية','الجانبية','الترايسبس'] },
+  { id:'ex10', name:'شولدر برس دمبل | DB Press',       nameEn:'Dumbbell Shoulder Press',muscle:'shoulders',equipment:'dumbbell',  difficulty:'beginner',     icon:'💪', steps:['أمسك الدمبل على مستوى الأذن.','ادفع للأعلى حتى يلتقي الدمبلان.','أنزل ببطء.'], muscles:['الأكتاف','الترايسبس'] },
+  { id:'ex11', name:'لاترال ريز | Lateral Raise',      nameEn:'Lateral Raise',        muscle:'shoulders', equipment:'dumbbell',  difficulty:'beginner',     icon:'↔️', steps:['أمسك الدمبل بجانبك.','ارفع الذراعين للجانب حتى مستوى الكتف.','أنزل ببطء.'], muscles:['الكتف الجانبية'] },
+  { id:'ex12', name:'كيرل بالبار | Barbell Curl',      nameEn:'Barbell Curl',         muscle:'biceps',    equipment:'barbell',   difficulty:'beginner',     icon:'💪', steps:['أمسك البار بعرض الكتف، الراحتان للأعلى.','اثنِ المرفق لأعلى.','أنزل ببطء.'], muscles:['ثنائية العضد'] },
+  { id:'ex13', name:'كيرل دمبل | Dumbbell Curl',       nameEn:'Dumbbell Curl',        muscle:'biceps',    equipment:'dumbbell',  difficulty:'beginner',     icon:'💪', steps:['أمسك الدمبل بيد واحدة.','اثنِ المرفق ببطء.','دوّر المعصم لأعلى عند الذروة.'], muscles:['ثنائية العضد','العضلة العضدية'] },
+  { id:'ex14', name:'بوش داون | Cable Pushdown',       nameEn:'Cable Tricep Pushdown', muscle:'triceps',   equipment:'cable',     difficulty:'beginner',     icon:'🔻', steps:['أمسك البار بعرض الكتف.','اثنِ المرفق حتى يمتد الذراع.','أعِد ببطء.'], muscles:['ثلاثية العضد'] },
+  { id:'ex15', name:'أوفر هيد إكستنشن | OH Extension', nameEn:'Overhead Tricep Ext.', muscle:'triceps',   equipment:'dumbbell',  difficulty:'beginner',     icon:'🔼', steps:['ارفع الدمبل فوق الرأس.','أنزل الدمبل خلف الرأس.','ارفع ببطء.'], muscles:['ثلاثية العضد'] },
+  { id:'ex16', name:'سكوات | Squat',                   nameEn:'Barbell Squat',        muscle:'legs',      equipment:'barbell',   difficulty:'intermediate', icon:'🦵', steps:['ضع البار على الأكتاف.','انحنِ الركبتين حتى تتوازى الأفخاذ مع الأرض.','ادفع للأعلى.'], muscles:['الرباعية','المؤخرة','أوتار الركبة'] },
+  { id:'ex17', name:'ديدليفت | Deadlift',              nameEn:'Deadlift',             muscle:'back',      equipment:'barbell',   difficulty:'advanced',     icon:'⚡', steps:['قف أمام البار، القدمان بعرض الكتف.','انحنِ وأمسك البار.','ارفع البار مع تثبيت الظهر.'], muscles:['أسفل الظهر','المؤخرة','الرباعية','أوتار الركبة'] },
+  { id:'ex18', name:'لانج | Lunge',                    nameEn:'Dumbbell Lunge',       muscle:'legs',      equipment:'dumbbell',  difficulty:'beginner',     icon:'🚶', steps:['أمسك الدمبل بجانبك.','خطوة للأمام مع انخفاض الركبة.','ادفع للخلف.'], muscles:['الرباعية','المؤخرة'] },
+  { id:'ex19', name:'ليج برس | Leg Press',             nameEn:'Leg Press',            muscle:'legs',      equipment:'machine',   difficulty:'beginner',     icon:'🦵', steps:['اجلس على جهاز الليج برس.','ادفع بالقدمين.','أعِد ببطء.'], muscles:['الرباعية','المؤخرة'] },
+  { id:'ex20', name:'كالف ريز | Calf Raise',           nameEn:'Calf Raise',           muscle:'legs',      equipment:'bodyweight', difficulty:'beginner',    icon:'👟', steps:['قف على حافة مرتفعة.','ارتفع على رؤوس الأصابع.','أنزل ببطء.'], muscles:['عضلة الساق الخلفية'] },
+  { id:'ex21', name:'كرانش | Crunch',                  nameEn:'Crunch',               muscle:'core',      equipment:'bodyweight', difficulty:'beginner',    icon:'🔄', steps:['استلقِ على ظهرك.','ارفع كتفيك عن الأرض.','أنزل ببطء.'], muscles:['عضلة البطن المستقيمة'] },
+  { id:'ex22', name:'بلانك | Plank',                   nameEn:'Plank',                muscle:'core',      equipment:'bodyweight', difficulty:'beginner',    icon:'📏', steps:['استلقِ على بطنك.','ارفع جسمك على المرفقين والأصابع.','ثبّت الجسم مستقيماً.'], muscles:['عضلة البطن العميقة','أسفل الظهر'] },
+  { id:'ex23', name:'دراجة ثابتة | Stationary Bike',   nameEn:'Stationary Bike',      muscle:'cardio',    equipment:'machine',   difficulty:'beginner',     icon:'🚴', steps:['اضبط المقعد.','ابدأ بسرعة متوسطة.','حافظ على ثبات الجذع.'], muscles:['القلب والأوعية الدموية','الرجلان'] },
+  { id:'ex24', name:'تريدميل | Treadmill',             nameEn:'Treadmill Run',        muscle:'cardio',    equipment:'machine',   difficulty:'beginner',     icon:'🏃', steps:['ابدأ بالمشي ثم ارفع السرعة.','حافظ على وضعية سليمة.','تنفس بانتظام.'], muscles:['القلب','الرجلان'] },
+  { id:'ex25', name:'روماني ديدليفت | Romanian DL',    nameEn:'Romanian Deadlift',    muscle:'legs',      equipment:'barbell',   difficulty:'intermediate', icon:'🔃', steps:['أمسك البار أمامك.','انحنِ للأمام مع إبقاء الظهر مستقيماً.','أعِد للوقوف.'], muscles:['أوتار الركبة','المؤخرة'] },
 ];
 
 // ── PROGRAMS DATA ──────────────────────────────────────────
@@ -3546,7 +3707,7 @@ function renderHome() {
 }
 
 function renderWeekStrip() {
-  const dayNames = ['أح','إث','ثل','أر','خم','جم','سب'];
+  const dayNames = ['أحد','إثن','ثلا','أرب','خمس','جمع','سبت'];
   const dates = getThisWeekDates();
   const sessionDates = new Set(STATE.sessions.map(s => s.date));
   const todayIso = today();

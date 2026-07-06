@@ -42,91 +42,87 @@
     ════════════════════════════════════════════ -->
     <section id="pg-home" class="page active">
 
-      <!-- بطل الترحيب -->
+      <!-- Hero -->
       <div class="home-hero">
         <div class="home-hero__top">
-          <div>
-            <p class="hero-label">مرحباً،</p>
+          <div class="home-hero__greeting">
+            <p class="hero-label">يلا نتدرب،</p>
             <h1 class="hero-name" id="hero-name">أحمد</h1>
           </div>
-          <div class="streak-badge" id="hero-streak" title="أيام متتالية">
-            <span class="streak-num" id="streak-num">7</span>
+          <div class="streak-pill" id="hero-streak" title="أيام متتالية">
             <span class="streak-fire">🔥</span>
+            <span class="streak-num" id="streak-num">7</span>
+            <span class="streak-lbl">يوم</span>
           </div>
         </div>
-        <div class="hero-today" id="hero-today">
-          <span class="today-label">تمرين اليوم</span>
-          <span class="today-name" id="today-workout-name">Push — الصدر والأكتاف</span>
-        </div>
-        <button class="btn-primary btn-xl" id="btn-start-workout">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
-          ابدأ التمرين
-        </button>
-      </div>
 
-      <!-- إحصائيات سريعة -->
-      <div class="home-stats-grid">
-        <div class="stat-tile stat-tile--primary">
-          <div class="stat-tile__val" id="week-sessions">4</div>
-          <div class="stat-tile__lbl">تمارين هذا الأسبوع</div>
-          <div class="stat-tile__sub" id="week-goal-sub">من هدف 5</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-tile__val" id="week-volume">12,400</div>
-          <div class="stat-tile__lbl">كجم حجم تدريب</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-tile__val" id="last-weight">82.5</div>
-          <div class="stat-tile__lbl">آخر وزن مسجّل</div>
-          <div class="stat-tile__sub">كجم</div>
-        </div>
-        <div class="stat-tile stat-tile--pr">
-          <div class="stat-tile__val" id="latest-pr-val">120</div>
-          <div class="stat-tile__lbl" id="latest-pr-lbl">سكوات — رقم شخصي</div>
-          <div class="stat-tile__sub">كجم</div>
+        <!-- تمرين اليوم -->
+        <div class="hero-today-card">
+          <div class="hero-today-card__label">تمرين اليوم</div>
+          <div class="hero-today-card__name" id="today-workout-name">Push — الصدر والأكتاف</div>
+          <button class="btn-start-hero" id="btn-start-workout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            ابدأ دلوقتي
+          </button>
         </div>
       </div>
 
-      <!-- شريط التقدم الأسبوعي -->
-      <div class="section-block">
-        <div class="section-hd">
-          <h2 class="section-title">الأسبوع الحالي</h2>
-          <span class="section-link" data-nav="history">عرض الكل</span>
-        </div>
-        <div class="week-days" id="week-days-strip">
-          <!-- يُملأ بالـJS -->
-        </div>
-      </div>
-
-      <!-- العضلات المدرّبة -->
-      <div class="section-block">
-        <div class="section-hd">
-          <h2 class="section-title">العضلات المدرّبة مؤخراً</h2>
-        </div>
-        <div class="muscle-chips" id="muscle-chips">
-          <!-- يُملأ بالـJS -->
-        </div>
-      </div>
-
-      <!-- الهدف الأساسي -->
-      <div class="section-block" id="home-goal-block">
-        <div class="section-hd">
-          <h2 class="section-title">الهدف الأساسي</h2>
-          <span class="section-link" data-nav="goals">إدارة الأهداف</span>
-        </div>
-        <div class="goal-summary-card" id="home-goal-card">
-          <!-- يُملأ بالـJS -->
-        </div>
-      </div>
-
-      <!-- اقتراح ذكي -->
+      <!-- اقتراح ذكي (أعلى) -->
       <div class="smart-tip" id="smart-tip" hidden>
         <div class="smart-tip__icon">💡</div>
         <div class="smart-tip__body">
           <p class="smart-tip__text" id="smart-tip-text"></p>
-          <small class="smart-tip__note">اقتراح إرشادي وليس بديلاً عن المدرب أو الطبيب</small>
         </div>
         <button class="smart-tip__close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <!-- شريط الأسبوع -->
+      <div class="home-week-block">
+        <div class="section-hd">
+          <h2 class="section-title">الأسبوع</h2>
+          <span class="section-link" onclick="navigate('history')">السجل</span>
+        </div>
+        <div class="week-days" id="week-days-strip"></div>
+      </div>
+
+      <!-- إحصائيات -->
+      <div class="home-stats-row">
+        <div class="stat-card stat-card--accent">
+          <div class="stat-card__val" id="week-sessions">0</div>
+          <div class="stat-card__lbl">تمارين الأسبوع</div>
+          <div class="stat-card__sub" id="week-goal-sub">من هدف 3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__val" id="week-volume">0</div>
+          <div class="stat-card__lbl">كجم حجم التدريب</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__val" id="last-weight">--</div>
+          <div class="stat-card__lbl">وزنك الأخير</div>
+          <div class="stat-card__sub">كجم</div>
+        </div>
+        <div class="stat-card stat-card--pr">
+          <div class="stat-card__icon">🏆</div>
+          <div class="stat-card__val" id="latest-pr-val">--</div>
+          <div class="stat-card__lbl" id="latest-pr-lbl">رقمك الشخصي</div>
+        </div>
+      </div>
+
+      <!-- الهدف -->
+      <div class="section-block" id="home-goal-block">
+        <div class="section-hd">
+          <h2 class="section-title">هدفك</h2>
+          <span class="section-link" onclick="navigate('goals')">إدارة</span>
+        </div>
+        <div class="goal-summary-card" id="home-goal-card"></div>
+      </div>
+
+      <!-- العضلات -->
+      <div class="section-block">
+        <div class="section-hd">
+          <h2 class="section-title">آخر ما اشتغلت عليه</h2>
+        </div>
+        <div class="muscle-chips" id="muscle-chips"></div>
       </div>
 
     </section>

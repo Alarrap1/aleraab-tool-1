@@ -1898,3 +1898,181 @@ function init() {
 
 // Start
 document.addEventListener('DOMContentLoaded', init);
+
+// ── SCHEDULE DATA & LOGIC ──────────────────────────────────
+
+const DAY_TYPE_INFO = {
+  rest:      { label:'راحة',     icon:'🛌', color:'var(--txt-4)' },
+  chest:     { label:'صدر',      icon:'💪', color:'#E88C8C' },
+  back:      { label:'ظهر',      icon:'🔙', color:'#8CB4E8' },
+  legs:      { label:'أرجل',     icon:'🦵', color:'#8CE8B4' },
+  shoulders: { label:'أكتاف',    icon:'🎯', color:'#E8CC8C' },
+  arms:      { label:'ذراعان',   icon:'💪', color:'#CC8CE8' },
+  push:      { label:'Push',     icon:'⬆️', color:'#E8A88C' },
+  pull:      { label:'Pull',     icon:'⬇️', color:'#8CA8E8' },
+  upper:     { label:'علوي',     icon:'⬆️', color:'#E8CC8C' },
+  lower:     { label:'سفلي',     icon:'⬇️', color:'#8CE8CC' },
+  fullbody:  { label:'كامل',     icon:'🌐', color:'#C8FF47' },
+  cardio:    { label:'كارديو',   icon:'🏃', color:'#FF8C8C' },
+};
+
+const PRESET_SCHEDULES = {
+  ppl:       ['push','pull','legs','rest','push','pull','legs'],
+  ul:        ['upper','lower','rest','upper','lower','rest','rest'],
+  fullbody:  ['fullbody','rest','fullbody','rest','fullbody','rest','rest'],
+  brosplit:  ['chest','back','shoulders','arms','legs','rest','rest'],
+};
+
+const DAY_NAMES = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+function getSchedule() {
+  return STATE.weekSchedule || Array(7).fill('rest');
+}
+
+function saveSchedule(s) {
+  STATE.weekSchedule = s;
+  saveState();
+}
+
+// ── RENDER: SCHEDULE ───────────────────────────────────────
+function renderSchedule() {
+  const schedule = getSchedule();
+  const todayIdx = new Date().getDay();
+  const grid = document.getElementById('schedule-grid');
+  if (!grid) return;
+
+  grid.innerHTML = DAY_NAMES.map((name, i) => {
+    const type = schedule[i] || 'rest';
+    const info = DAY_TYPE_INFO[type] || DAY_TYPE_INFO.rest;
+    const isToday = i === todayIdx;
+    return `
+    <div class="schedule-day ${isToday ? 'schedule-day--today' : ''} ${type === 'rest' ? 'schedule-day--rest' : ''}"
+         data-day-idx="${i}" role="button" tabindex="0" aria-label="${name}: ${info.label}">
+      <div class="schedule-day__num">${info.icon}</div>
+      <div class="schedule-day__info">
+        <div class="schedule-day__name">${name}</div>
+        <div class="schedule-day__type" style="color:${info.color}">${info.label}</div>
+      </div>
+      ${isToday ? '<span class="schedule-day__today-badge">اليوم</span>' : ''}
+      <div class="schedule-day__start" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.schedule-day').forEach(el => {
+    el.addEventListener('click', () => openEditDay(+el.dataset.dayIdx));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openEditDay(+el.dataset.dayIdx); });
+  });
+}
+
+function openEditDay(dayIdx) {
+  const schedule = getSchedule();
+  const currentType = schedule[dayIdx] || 'rest';
+  document.getElementById('edit-day-title').textContent = DAY_NAMES[dayIdx];
+  document.getElementById('edit-day-index').value = dayIdx;
+
+  // highlight current selection
+  document.querySelectorAll('.day-type-btn').forEach(btn => {
+    btn.classList.toggle('day-type-btn--active', btn.dataset.type === currentType);
+  });
+
+  // clicking a type saves immediately
+  document.querySelectorAll('.day-type-btn').forEach(btn => {
+    btn.onclick = () => {
+      const schedule = getSchedule();
+      schedule[dayIdx] = btn.dataset.type;
+      saveSchedule(schedule);
+      document.querySelectorAll('.day-type-btn').forEach(b => b.classList.remove('day-type-btn--active'));
+      btn.classList.add('day-type-btn--active');
+      renderSchedule();
+    };
+  });
+
+  openModal('modal-edit-day');
+}
+
+// ── GUIDE TOGGLE ───────────────────────────────────────────
+function bindScheduleEvents() {
+  const toggle = document.getElementById('guide-toggle');
+  const body   = document.getElementById('guide-body');
+  if (toggle && body) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      body.classList.toggle('collapsed', expanded);
+    });
+  }
+
+  // preset buttons
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = PRESET_SCHEDULES[btn.dataset.preset];
+      if (!preset) return;
+      saveSchedule([...preset]);
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('preset-btn--active'));
+      btn.classList.add('preset-btn--active');
+      STATE.activeProgramId = btn.dataset.preset;
+      saveState();
+      renderSchedule();
+      showToast('تم تطبيق الجدول ✓');
+    });
+  });
+
+  // reset
+  const resetBtn = document.getElementById('btn-reset-schedule');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      confirmAction('إعادة ضبط الجدول لراحة في كل الأيام؟', () => {
+        saveSchedule(Array(7).fill('rest'));
+        renderSchedule();
+        showToast('تم إعادة الضبط');
+      });
+    });
+  }
+
+  // start day workout
+  const startBtn = document.getElementById('btn-start-day-workout');
+  if (startBtn) {
+    startBtn.addEventListener('click', () => {
+      closeModal('modal-edit-day');
+      navigate('workout-log');
+    });
+  }
+}
+
+// ── PATCH: add schedule to navigate & PAGE_TITLES ─────────
+(function patchNavigate() {
+  PAGE_TITLES['schedule'] = 'الجدول الأسبوعي';
+
+  const origNavigate = window._origNavigate || navigate;
+  const navMapPatch = { schedule: 'schedule' };
+
+  // re-bind nav items to include schedule
+  document.querySelectorAll('[data-nav="schedule"]').forEach(btn => {
+    btn.addEventListener('click', () => navigate('schedule'));
+  });
+})();
+
+// ── INIT PATCH: add schedule render & events ───────────────
+(function patchInit() {
+  const origRenders = window._renders || {};
+
+  // hook into renderSchedule on page navigation
+  const origNav = navigate;
+  window.navigate = function(page, push) {
+    origNav(page, push);
+    if (page === 'schedule') {
+      renderSchedule();
+    }
+  };
+
+  // bind schedule events once DOM is ready
+  bindScheduleEvents();
+
+  // pre-set schedule from active program
+  if (!STATE.weekSchedule && STATE.activeProgramId && PRESET_SCHEDULES[STATE.activeProgramId]) {
+    STATE.weekSchedule = [...PRESET_SCHEDULES[STATE.activeProgramId]];
+    saveState();
+  }
+})();

@@ -1812,6 +1812,202 @@ input[type="number"] { -moz-appearance: textfield; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
 
+/* ───────────────────────────────────────────
+   PAGE: SCHEDULE — الجدول الأسبوعي
+─────────────────────────────────────────── */
+
+/* مرشد */
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  margin-bottom: var(--sp-5);
+}
+
+.guide-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--sp-4) var(--sp-5);
+  background: none;
+  text-align: right;
+  gap: var(--sp-3);
+  transition: background var(--t-fast);
+}
+.guide-toggle:hover { background: var(--bg-3); }
+.guide-toggle__title { font-size: 16px; font-weight: 700; color: var(--txt-1); }
+.guide-toggle__arrow { color: var(--txt-3); flex-shrink: 0; transition: transform var(--t-base); }
+.guide-toggle[aria-expanded="false"] .guide-toggle__arrow { transform: rotate(-90deg); }
+
+.guide-body {
+  padding: 0 var(--sp-5) var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.guide-body.collapsed { display: none; }
+
+.guide-steps { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.guide-step__num {
+  width: 32px; height: 32px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.guide-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 5px;
+}
+.guide-step__text strong { font-size: 14px; color: var(--txt-1); }
+.guide-step__text span  { font-size: 13px; color: var(--txt-3); line-height: 1.5; }
+
+/* اقتراحات جاهزة */
+.guide-presets { border-top: 1px solid var(--border); padding-top: var(--sp-4); }
+.guide-presets__label { font-size: 12px; color: var(--txt-4); font-weight: 600; margin-bottom: var(--sp-2); }
+.guide-presets__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+.preset-btn {
+  padding: 8px 14px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt-2);
+  font-family: var(--font);
+  transition: all var(--t-fast);
+}
+.preset-btn:hover,
+.preset-btn--active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* رأس الجدول */
+.schedule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+}
+
+/* شبكة الأيام */
+.schedule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.schedule-day {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3) var(--sp-4);
+  cursor: pointer;
+  transition: all var(--t-fast);
+  position: relative;
+  overflow: hidden;
+}
+.schedule-day:hover { border-color: var(--border-2); transform: translateX(-2px); }
+.schedule-day--today { border-color: var(--accent); }
+.schedule-day--today::before {
+  content: 'اليوم';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+.schedule-day--rest { opacity: .6; }
+
+.schedule-day__num {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--bg-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.schedule-day__info { flex: 1; min-width: 0; }
+.schedule-day__name { font-size: 15px; font-weight: 700; color: var(--txt-1); }
+.schedule-day__type { font-size: 13px; color: var(--txt-3); margin-top: 2px; }
+
+.schedule-day__today-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  flex-shrink: 0;
+}
+
+.schedule-day__start {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+.schedule-day--today .schedule-day__start { opacity: 1; }
+.schedule-day:hover .schedule-day__start { opacity: 1; }
+
+/* modal: تعديل اليوم */
+.day-type-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-2);
+}
+
+.day-type-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  background: var(--bg-3);
+  border: 2px solid var(--border);
+  border-radius: var(--r-lg);
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.day-type-btn:hover { border-color: var(--border-2); }
+.day-type-btn--active { border-color: var(--accent); background: var(--accent-dim); }
+.day-type-btn__icon  { font-size: 24px; }
+.day-type-btn__label { font-size: 13px; font-weight: 600; color: var(--txt-2); }
+.day-type-btn--active .day-type-btn__label { color: var(--accent); }
+
 </style>
 </head>
 <body>
@@ -2217,6 +2413,67 @@ input[type="number"] { -moz-appearance: textfield; }
     </section>
 
     <!-- ═══════════════════════════════════════════
+         PAGE: schedule — الجدول الأسبوعي
+    ════════════════════════════════════════════ -->
+    <section id="pg-schedule" class="page">
+
+      <!-- مرشد سريع (قابل للطي) -->
+      <div class="guide-card" id="guide-card">
+        <button class="guide-toggle" id="guide-toggle" aria-expanded="true">
+          <span class="guide-toggle__title">🧭 كيف تنظّم جدولك؟</span>
+          <svg class="guide-toggle__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg>
+        </button>
+        <div class="guide-body" id="guide-body">
+          <div class="guide-steps">
+            <div class="guide-step">
+              <div class="guide-step__num">١</div>
+              <div class="guide-step__text">
+                <strong>حدّد كم يوم</strong>
+                <span>المبتدئ: 3 أيام · المتوسط: 4-5 أيام · المتقدم: 5-6 أيام</span>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step__num">٢</div>
+              <div class="guide-step__text">
+                <strong>وزّع العضلات</strong>
+                <span>لا تدرّب نفس العضلة يومين متتاليين. ضع راحة بعد الأيام الثقيلة.</span>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step__num">٣</div>
+              <div class="guide-step__text">
+                <strong>ابدأ من اليوم</strong>
+                <span>اضغط على أي يوم في الجدول لتحريره أو بدء تمرينه مباشرة.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- اقتراحات جاهزة -->
+          <div class="guide-presets">
+            <p class="guide-presets__label">اختر نظاماً جاهزاً:</p>
+            <div class="guide-presets__row">
+              <button class="preset-btn" data-preset="ppl">PPL — 6 أيام</button>
+              <button class="preset-btn" data-preset="ul">Upper/Lower — 4 أيام</button>
+              <button class="preset-btn" data-preset="fullbody">Full Body — 3 أيام</button>
+              <button class="preset-btn" data-preset="brosplit">Bro Split — 5 أيام</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الجدول الأسبوعي -->
+      <div class="schedule-header">
+        <h2 class="section-title">جدولك الأسبوعي</h2>
+        <button class="btn-ghost btn-sm" id="btn-reset-schedule">إعادة ضبط</button>
+      </div>
+
+      <div class="schedule-grid" id="schedule-grid">
+        <!-- يُملأ بالـJS -->
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
          PAGE: goals — الأهداف
     ════════════════════════════════════════════ -->
     <section id="pg-goals" class="page">
@@ -2398,9 +2655,9 @@ input[type="number"] { -moz-appearance: textfield; }
       <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
       <span class="nav-label">الرئيسية</span>
     </button>
-    <button class="nav-item" data-nav="history" aria-label="السجل">
-      <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
-      <span class="nav-label">السجل</span>
+    <button class="nav-item" data-nav="schedule" aria-label="الجدول">
+      <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="nav-label">الجدول</span>
     </button>
     <!-- زر وسطي بارز -->
     <button class="nav-item nav-item--cta" data-nav="workout-log" aria-label="تمرين جديد">
@@ -2761,6 +3018,73 @@ input[type="number"] { -moz-appearance: textfield; }
     <div class="modal-foot">
       <button class="btn-ghost" id="btn-discard-session">تجاهل</button>
       <button class="btn-primary" id="btn-save-session">حفظ التمرين</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: تعديل يوم في الجدول ── -->
+<div class="modal-overlay" id="modal-edit-day" hidden role="dialog" aria-modal="true" aria-label="تعديل اليوم">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 class="modal-title" id="edit-day-title">الأحد</h3>
+      <button class="icon-btn modal-close" data-modal="modal-edit-day" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="day-type-picker" id="day-type-picker">
+        <button class="day-type-btn" data-type="rest">
+          <span class="day-type-btn__icon">🛌</span>
+          <span class="day-type-btn__label">راحة</span>
+        </button>
+        <button class="day-type-btn" data-type="chest">
+          <span class="day-type-btn__icon">💪</span>
+          <span class="day-type-btn__label">صدر</span>
+        </button>
+        <button class="day-type-btn" data-type="back">
+          <span class="day-type-btn__icon">🔙</span>
+          <span class="day-type-btn__label">ظهر</span>
+        </button>
+        <button class="day-type-btn" data-type="legs">
+          <span class="day-type-btn__icon">🦵</span>
+          <span class="day-type-btn__label">أرجل</span>
+        </button>
+        <button class="day-type-btn" data-type="shoulders">
+          <span class="day-type-btn__icon">🎯</span>
+          <span class="day-type-btn__label">أكتاف</span>
+        </button>
+        <button class="day-type-btn" data-type="arms">
+          <span class="day-type-btn__icon">💪</span>
+          <span class="day-type-btn__label">ذراعان</span>
+        </button>
+        <button class="day-type-btn" data-type="push">
+          <span class="day-type-btn__icon">⬆️</span>
+          <span class="day-type-btn__label">Push</span>
+        </button>
+        <button class="day-type-btn" data-type="pull">
+          <span class="day-type-btn__icon">⬇️</span>
+          <span class="day-type-btn__label">Pull</span>
+        </button>
+        <button class="day-type-btn" data-type="upper">
+          <span class="day-type-btn__icon">⬆️</span>
+          <span class="day-type-btn__label">علوي</span>
+        </button>
+        <button class="day-type-btn" data-type="lower">
+          <span class="day-type-btn__icon">⬇️</span>
+          <span class="day-type-btn__label">سفلي</span>
+        </button>
+        <button class="day-type-btn" data-type="fullbody">
+          <span class="day-type-btn__icon">🌐</span>
+          <span class="day-type-btn__label">كامل</span>
+        </button>
+        <button class="day-type-btn" data-type="cardio">
+          <span class="day-type-btn__icon">🏃</span>
+          <span class="day-type-btn__label">كارديو</span>
+        </button>
+      </div>
+      <input type="hidden" id="edit-day-index">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" data-modal="modal-edit-day">إلغاء</button>
+      <button class="btn-primary" id="btn-start-day-workout">▶ ابدأ تمرين اليوم</button>
     </div>
   </div>
 </div>
@@ -4719,6 +5043,184 @@ function init() {
 
 // Start
 document.addEventListener('DOMContentLoaded', init);
+
+// ── SCHEDULE DATA & LOGIC ──────────────────────────────────
+
+const DAY_TYPE_INFO = {
+  rest:      { label:'راحة',     icon:'🛌', color:'var(--txt-4)' },
+  chest:     { label:'صدر',      icon:'💪', color:'#E88C8C' },
+  back:      { label:'ظهر',      icon:'🔙', color:'#8CB4E8' },
+  legs:      { label:'أرجل',     icon:'🦵', color:'#8CE8B4' },
+  shoulders: { label:'أكتاف',    icon:'🎯', color:'#E8CC8C' },
+  arms:      { label:'ذراعان',   icon:'💪', color:'#CC8CE8' },
+  push:      { label:'Push',     icon:'⬆️', color:'#E8A88C' },
+  pull:      { label:'Pull',     icon:'⬇️', color:'#8CA8E8' },
+  upper:     { label:'علوي',     icon:'⬆️', color:'#E8CC8C' },
+  lower:     { label:'سفلي',     icon:'⬇️', color:'#8CE8CC' },
+  fullbody:  { label:'كامل',     icon:'🌐', color:'#C8FF47' },
+  cardio:    { label:'كارديو',   icon:'🏃', color:'#FF8C8C' },
+};
+
+const PRESET_SCHEDULES = {
+  ppl:       ['push','pull','legs','rest','push','pull','legs'],
+  ul:        ['upper','lower','rest','upper','lower','rest','rest'],
+  fullbody:  ['fullbody','rest','fullbody','rest','fullbody','rest','rest'],
+  brosplit:  ['chest','back','shoulders','arms','legs','rest','rest'],
+};
+
+const DAY_NAMES = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+function getSchedule() {
+  return STATE.weekSchedule || Array(7).fill('rest');
+}
+
+function saveSchedule(s) {
+  STATE.weekSchedule = s;
+  saveState();
+}
+
+// ── RENDER: SCHEDULE ───────────────────────────────────────
+function renderSchedule() {
+  const schedule = getSchedule();
+  const todayIdx = new Date().getDay();
+  const grid = document.getElementById('schedule-grid');
+  if (!grid) return;
+
+  grid.innerHTML = DAY_NAMES.map((name, i) => {
+    const type = schedule[i] || 'rest';
+    const info = DAY_TYPE_INFO[type] || DAY_TYPE_INFO.rest;
+    const isToday = i === todayIdx;
+    return `
+    <div class="schedule-day ${isToday ? 'schedule-day--today' : ''} ${type === 'rest' ? 'schedule-day--rest' : ''}"
+         data-day-idx="${i}" role="button" tabindex="0" aria-label="${name}: ${info.label}">
+      <div class="schedule-day__num">${info.icon}</div>
+      <div class="schedule-day__info">
+        <div class="schedule-day__name">${name}</div>
+        <div class="schedule-day__type" style="color:${info.color}">${info.label}</div>
+      </div>
+      ${isToday ? '<span class="schedule-day__today-badge">اليوم</span>' : ''}
+      <div class="schedule-day__start" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.schedule-day').forEach(el => {
+    el.addEventListener('click', () => openEditDay(+el.dataset.dayIdx));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openEditDay(+el.dataset.dayIdx); });
+  });
+}
+
+function openEditDay(dayIdx) {
+  const schedule = getSchedule();
+  const currentType = schedule[dayIdx] || 'rest';
+  document.getElementById('edit-day-title').textContent = DAY_NAMES[dayIdx];
+  document.getElementById('edit-day-index').value = dayIdx;
+
+  // highlight current selection
+  document.querySelectorAll('.day-type-btn').forEach(btn => {
+    btn.classList.toggle('day-type-btn--active', btn.dataset.type === currentType);
+  });
+
+  // clicking a type saves immediately
+  document.querySelectorAll('.day-type-btn').forEach(btn => {
+    btn.onclick = () => {
+      const schedule = getSchedule();
+      schedule[dayIdx] = btn.dataset.type;
+      saveSchedule(schedule);
+      document.querySelectorAll('.day-type-btn').forEach(b => b.classList.remove('day-type-btn--active'));
+      btn.classList.add('day-type-btn--active');
+      renderSchedule();
+    };
+  });
+
+  openModal('modal-edit-day');
+}
+
+// ── GUIDE TOGGLE ───────────────────────────────────────────
+function bindScheduleEvents() {
+  const toggle = document.getElementById('guide-toggle');
+  const body   = document.getElementById('guide-body');
+  if (toggle && body) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      body.classList.toggle('collapsed', expanded);
+    });
+  }
+
+  // preset buttons
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = PRESET_SCHEDULES[btn.dataset.preset];
+      if (!preset) return;
+      saveSchedule([...preset]);
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('preset-btn--active'));
+      btn.classList.add('preset-btn--active');
+      STATE.activeProgramId = btn.dataset.preset;
+      saveState();
+      renderSchedule();
+      showToast('تم تطبيق الجدول ✓');
+    });
+  });
+
+  // reset
+  const resetBtn = document.getElementById('btn-reset-schedule');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      confirmAction('إعادة ضبط الجدول لراحة في كل الأيام؟', () => {
+        saveSchedule(Array(7).fill('rest'));
+        renderSchedule();
+        showToast('تم إعادة الضبط');
+      });
+    });
+  }
+
+  // start day workout
+  const startBtn = document.getElementById('btn-start-day-workout');
+  if (startBtn) {
+    startBtn.addEventListener('click', () => {
+      closeModal('modal-edit-day');
+      navigate('workout-log');
+    });
+  }
+}
+
+// ── PATCH: add schedule to navigate & PAGE_TITLES ─────────
+(function patchNavigate() {
+  PAGE_TITLES['schedule'] = 'الجدول الأسبوعي';
+
+  const origNavigate = window._origNavigate || navigate;
+  const navMapPatch = { schedule: 'schedule' };
+
+  // re-bind nav items to include schedule
+  document.querySelectorAll('[data-nav="schedule"]').forEach(btn => {
+    btn.addEventListener('click', () => navigate('schedule'));
+  });
+})();
+
+// ── INIT PATCH: add schedule render & events ───────────────
+(function patchInit() {
+  const origRenders = window._renders || {};
+
+  // hook into renderSchedule on page navigation
+  const origNav = navigate;
+  window.navigate = function(page, push) {
+    origNav(page, push);
+    if (page === 'schedule') {
+      renderSchedule();
+    }
+  };
+
+  // bind schedule events once DOM is ready
+  bindScheduleEvents();
+
+  // pre-set schedule from active program
+  if (!STATE.weekSchedule && STATE.activeProgramId && PRESET_SCHEDULES[STATE.activeProgramId]) {
+    STATE.weekSchedule = [...PRESET_SCHEDULES[STATE.activeProgramId]];
+    saveState();
+  }
+})();
 
 </script>
 </body>

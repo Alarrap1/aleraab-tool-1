@@ -1802,3 +1802,199 @@ input[type="number"] { -moz-appearance: textfield; }
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
+
+/* ───────────────────────────────────────────
+   PAGE: SCHEDULE — الجدول الأسبوعي
+─────────────────────────────────────────── */
+
+/* مرشد */
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  margin-bottom: var(--sp-5);
+}
+
+.guide-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--sp-4) var(--sp-5);
+  background: none;
+  text-align: right;
+  gap: var(--sp-3);
+  transition: background var(--t-fast);
+}
+.guide-toggle:hover { background: var(--bg-3); }
+.guide-toggle__title { font-size: 16px; font-weight: 700; color: var(--txt-1); }
+.guide-toggle__arrow { color: var(--txt-3); flex-shrink: 0; transition: transform var(--t-base); }
+.guide-toggle[aria-expanded="false"] .guide-toggle__arrow { transform: rotate(-90deg); }
+
+.guide-body {
+  padding: 0 var(--sp-5) var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.guide-body.collapsed { display: none; }
+
+.guide-steps { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.guide-step__num {
+  width: 32px; height: 32px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.guide-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 5px;
+}
+.guide-step__text strong { font-size: 14px; color: var(--txt-1); }
+.guide-step__text span  { font-size: 13px; color: var(--txt-3); line-height: 1.5; }
+
+/* اقتراحات جاهزة */
+.guide-presets { border-top: 1px solid var(--border); padding-top: var(--sp-4); }
+.guide-presets__label { font-size: 12px; color: var(--txt-4); font-weight: 600; margin-bottom: var(--sp-2); }
+.guide-presets__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+.preset-btn {
+  padding: 8px 14px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt-2);
+  font-family: var(--font);
+  transition: all var(--t-fast);
+}
+.preset-btn:hover,
+.preset-btn--active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* رأس الجدول */
+.schedule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+}
+
+/* شبكة الأيام */
+.schedule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.schedule-day {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-3) var(--sp-4);
+  cursor: pointer;
+  transition: all var(--t-fast);
+  position: relative;
+  overflow: hidden;
+}
+.schedule-day:hover { border-color: var(--border-2); transform: translateX(-2px); }
+.schedule-day--today { border-color: var(--accent); }
+.schedule-day--today::before {
+  content: 'اليوم';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+.schedule-day--rest { opacity: .6; }
+
+.schedule-day__num {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--bg-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.schedule-day__info { flex: 1; min-width: 0; }
+.schedule-day__name { font-size: 15px; font-weight: 700; color: var(--txt-1); }
+.schedule-day__type { font-size: 13px; color: var(--txt-3); margin-top: 2px; }
+
+.schedule-day__today-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  flex-shrink: 0;
+}
+
+.schedule-day__start {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+.schedule-day--today .schedule-day__start { opacity: 1; }
+.schedule-day:hover .schedule-day__start { opacity: 1; }
+
+/* modal: تعديل اليوم */
+.day-type-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-2);
+}
+
+.day-type-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  background: var(--bg-3);
+  border: 2px solid var(--border);
+  border-radius: var(--r-lg);
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.day-type-btn:hover { border-color: var(--border-2); }
+.day-type-btn--active { border-color: var(--accent); background: var(--accent-dim); }
+.day-type-btn__icon  { font-size: 24px; }
+.day-type-btn__label { font-size: 13px; font-weight: 600; color: var(--txt-2); }
+.day-type-btn--active .day-type-btn__label { color: var(--accent); }

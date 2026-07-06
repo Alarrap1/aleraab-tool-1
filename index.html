@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قوة — نظام تدريب اللياقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     APP SHELL
+============================================================ -->
+<div id="app" data-page="home">
+
+  <!-- ── HEADER (ديناميكي لكل صفحة) ── -->
+  <header id="hdr">
+    <div class="hdr-start">
+      <button class="icon-btn" id="hdr-back" aria-label="رجوع" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <button class="icon-btn" id="hdr-menu" aria-label="القائمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="hdr-title" id="hdr-title">قوة</div>
+    <div class="hdr-end">
+      <button class="icon-btn" id="hdr-notify" aria-label="الإشعارات">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="badge" id="notify-badge" hidden>3</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── PAGES ── -->
+  <main id="main">
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: home — الصفحة الرئيسية
+    ════════════════════════════════════════════ -->
+    <section id="pg-home" class="page active">
+
+      <!-- بطل الترحيب -->
+      <div class="home-hero">
+        <div class="home-hero__top">
+          <div>
+            <p class="hero-label">مرحباً،</p>
+            <h1 class="hero-name" id="hero-name">أحمد</h1>
+          </div>
+          <div class="streak-badge" id="hero-streak" title="أيام متتالية">
+            <span class="streak-num" id="streak-num">7</span>
+            <span class="streak-fire">🔥</span>
+          </div>
+        </div>
+        <div class="hero-today" id="hero-today">
+          <span class="today-label">تمرين اليوم</span>
+          <span class="today-name" id="today-workout-name">Push — الصدر والأكتاف</span>
+        </div>
+        <button class="btn-primary btn-xl" id="btn-start-workout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          ابدأ التمرين
+        </button>
+      </div>
+
+      <!-- إحصائيات سريعة -->
+      <div class="home-stats-grid">
+        <div class="stat-tile stat-tile--primary">
+          <div class="stat-tile__val" id="week-sessions">4</div>
+          <div class="stat-tile__lbl">تمارين هذا الأسبوع</div>
+          <div class="stat-tile__sub" id="week-goal-sub">من هدف 5</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile__val" id="week-volume">12,400</div>
+          <div class="stat-tile__lbl">كجم حجم تدريب</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile__val" id="last-weight">82.5</div>
+          <div class="stat-tile__lbl">آخر وزن مسجّل</div>
+          <div class="stat-tile__sub">كجم</div>
+        </div>
+        <div class="stat-tile stat-tile--pr">
+          <div class="stat-tile__val" id="latest-pr-val">120</div>
+          <div class="stat-tile__lbl" id="latest-pr-lbl">سكوات — رقم شخصي</div>
+          <div class="stat-tile__sub">كجم</div>
+        </div>
+      </div>
+
+      <!-- شريط التقدم الأسبوعي -->
+      <div class="section-block">
+        <div class="section-hd">
+          <h2 class="section-title">الأسبوع الحالي</h2>
+          <span class="section-link" data-nav="history">عرض الكل</span>
+        </div>
+        <div class="week-days" id="week-days-strip">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+      <!-- العضلات المدرّبة -->
+      <div class="section-block">
+        <div class="section-hd">
+          <h2 class="section-title">العضلات المدرّبة مؤخراً</h2>
+        </div>
+        <div class="muscle-chips" id="muscle-chips">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+      <!-- الهدف الأساسي -->
+      <div class="section-block" id="home-goal-block">
+        <div class="section-hd">
+          <h2 class="section-title">الهدف الأساسي</h2>
+          <span class="section-link" data-nav="goals">إدارة الأهداف</span>
+        </div>
+        <div class="goal-summary-card" id="home-goal-card">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+      <!-- اقتراح ذكي -->
+      <div class="smart-tip" id="smart-tip" hidden>
+        <div class="smart-tip__icon">💡</div>
+        <div class="smart-tip__body">
+          <p class="smart-tip__text" id="smart-tip-text"></p>
+          <small class="smart-tip__note">اقتراح إرشادي وليس بديلاً عن المدرب أو الطبيب</small>
+        </div>
+        <button class="smart-tip__close" aria-label="إغلاق">✕</button>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: workout-log — تسجيل تمرين جديد
+    ════════════════════════════════════════════ -->
+    <section id="pg-workout-log" class="page">
+
+      <div class="log-header">
+        <div>
+          <h2 class="log-title" id="log-session-name">تمرين جديد</h2>
+          <div class="log-timer" id="log-timer">00:00</div>
+        </div>
+        <div class="log-header-actions">
+          <button class="btn-ghost btn-sm" id="btn-save-draft">حفظ مسودة</button>
+          <button class="btn-danger btn-sm" id="btn-finish-workout">إنهاء</button>
+        </div>
+      </div>
+
+      <!-- قائمة التمارين المضافة -->
+      <div id="log-exercises-list">
+        <!-- يُملأ بالـJS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="log-empty" class="empty-state">
+        <div class="empty-state__icon">🏋️</div>
+        <h3 class="empty-state__title">ابدأ بإضافة تمرين</h3>
+        <p class="empty-state__desc">اختر من المكتبة أو أضف تمريناً مخصصاً</p>
+      </div>
+
+      <!-- زر إضافة تمرين (Sticky) -->
+      <div class="log-add-bar">
+        <button class="btn-primary btn-block" id="btn-add-exercise">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          إضافة تمرين
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: active-workout — التمرين النشط
+    ════════════════════════════════════════════ -->
+    <section id="pg-active" class="page page--fullscreen">
+
+      <!-- شريط التقدم -->
+      <div class="active-progress-bar">
+        <div class="active-progress-bar__fill" id="active-progress-fill" style="width:0%"></div>
+      </div>
+
+      <div class="active-header">
+        <div class="active-header__info">
+          <span class="active-program-name" id="active-program-name">Push Day</span>
+          <span class="active-session-time" id="active-session-time">00:00</span>
+        </div>
+        <button class="btn-ghost btn-sm" id="btn-end-active">إنهاء</button>
+      </div>
+
+      <!-- التمرين الحالي -->
+      <div class="active-exercise-card" id="active-ex-card">
+        <div class="active-ex-name" id="active-ex-name">ضغط صدر بالبار</div>
+        <div class="active-ex-meta" id="active-ex-meta">مجموعة 2 من 4</div>
+
+        <div class="active-ex-sets-list" id="active-ex-sets-list">
+          <!-- يُملأ بالـJS -->
+        </div>
+
+        <!-- إدخال المجموعة الحالية -->
+        <div class="set-input-row">
+          <div class="set-input-group">
+            <label class="set-input-label">وزن (كجم)</label>
+            <input type="number" class="set-input" id="active-weight" inputmode="decimal" placeholder="80" min="0" step="0.5">
+          </div>
+          <div class="set-input-sep">×</div>
+          <div class="set-input-group">
+            <label class="set-input-label">تكرارات</label>
+            <input type="number" class="set-input" id="active-reps" inputmode="numeric" placeholder="8" min="1">
+          </div>
+        </div>
+
+        <div class="active-ref">
+          <div class="active-ref__item">
+            <span class="active-ref__lbl">آخر أداء</span>
+            <span class="active-ref__val" id="active-last-perf">80كجم × 8</span>
+          </div>
+          <div class="active-ref__item">
+            <span class="active-ref__lbl">رقمك الشخصي</span>
+            <span class="active-ref__val pr-val" id="active-pr">100كجم × 5</span>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-xl" id="btn-complete-set">
+          ✓ إكمال المجموعة
+        </button>
+
+        <div class="set-type-row">
+          <button class="chip chip--sm" id="btn-warmup-set">إحماء</button>
+          <button class="icon-btn" id="btn-copy-last" title="نسخ المجموعة السابقة">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- مؤقت الراحة -->
+      <div class="rest-timer" id="rest-timer" hidden>
+        <div class="rest-timer__label">وقت الراحة</div>
+        <div class="rest-timer__circle">
+          <svg class="rest-timer__svg" viewBox="0 0 120 120">
+            <circle class="rest-timer__track" cx="60" cy="60" r="52"/>
+            <circle class="rest-timer__fill" id="rest-circle" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="rest-timer__time" id="rest-time-display">1:30</div>
+        </div>
+        <button class="btn-ghost btn-sm" id="btn-skip-rest">تخطّى الراحة</button>
+      </div>
+
+      <!-- التمرين التالي -->
+      <div class="next-exercise-hint" id="next-ex-hint" hidden>
+        <span class="next-ex-label">التالي:</span>
+        <span class="next-ex-name" id="next-ex-name">سحب علوي</span>
+      </div>
+
+      <!-- احتفال رقم شخصي -->
+      <div class="pr-celebration" id="pr-celebration" hidden>
+        <div class="pr-celebration__inner">
+          <div class="pr-celebration__badge">🏆</div>
+          <h3 class="pr-celebration__title">رقم شخصي جديد!</h3>
+          <p class="pr-celebration__ex" id="pr-ex-name">ضغط صدر بالبار</p>
+          <p class="pr-celebration__val" id="pr-new-val">100 كجم × 8</p>
+          <button class="btn-primary" id="btn-dismiss-pr">رائع! 💪</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: programs — الأنظمة التدريبية
+    ════════════════════════════════════════════ -->
+    <section id="pg-programs" class="page">
+
+      <div class="page-intro">
+        <h2 class="page-title">الأنظمة التدريبية</h2>
+        <button class="btn-primary btn-sm" id="btn-create-program">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          إنشاء نظام
+        </button>
+      </div>
+
+      <!-- النظام النشط -->
+      <div class="section-block" id="active-program-block">
+        <div class="section-hd">
+          <h2 class="section-title">النظام النشط</h2>
+        </div>
+        <div id="active-program-card">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+      <!-- الأنظمة المتاحة -->
+      <div class="section-block">
+        <div class="section-hd">
+          <h2 class="section-title">الأنظمة الجاهزة</h2>
+        </div>
+        <div class="programs-grid" id="programs-grid">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+      <!-- أنظمتي المخصصة -->
+      <div class="section-block" id="my-programs-block">
+        <div class="section-hd">
+          <h2 class="section-title">أنظمتي</h2>
+        </div>
+        <div id="my-programs-list">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: history — سجل التمارين
+    ════════════════════════════════════════════ -->
+    <section id="pg-history" class="page">
+
+      <div class="page-intro">
+        <h2 class="page-title">السجل</h2>
+        <div class="filter-row">
+          <button class="chip chip--active" data-filter="all">الكل</button>
+          <button class="chip" data-filter="week">الأسبوع</button>
+          <button class="chip" data-filter="month">الشهر</button>
+        </div>
+      </div>
+
+      <div id="history-list">
+        <!-- يُملأ بالـJS -->
+      </div>
+
+      <div id="history-empty" class="empty-state" hidden>
+        <div class="empty-state__icon">📋</div>
+        <h3 class="empty-state__title">لا توجد جلسات سابقة</h3>
+        <p class="empty-state__desc">سيظهر هنا تاريخ تمارينك بعد إكمال أول جلسة</p>
+        <button class="btn-primary" id="btn-history-start">ابدأ تمريناً الآن</button>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: progress — التقدم والإحصائيات
+    ════════════════════════════════════════════ -->
+    <section id="pg-progress" class="page">
+
+      <div class="page-intro">
+        <h2 class="page-title">التقدم</h2>
+        <div class="filter-row" id="progress-range">
+          <button class="chip chip--active" data-range="week">أسبوع</button>
+          <button class="chip" data-range="month">شهر</button>
+          <button class="chip" data-range="3months">3 أشهر</button>
+          <button class="chip" data-range="year">سنة</button>
+        </div>
+      </div>
+
+      <!-- بطاقة الوزن -->
+      <div class="progress-chart-card">
+        <div class="chart-card-hd">
+          <h3 class="chart-title">الوزن</h3>
+          <span class="chart-delta" id="weight-delta"></span>
+        </div>
+        <canvas id="chart-weight" height="140"></canvas>
+      </div>
+
+      <!-- إحصائيات سريعة -->
+      <div class="progress-stats-row">
+        <div class="progress-stat">
+          <div class="progress-stat__val" id="total-sessions">24</div>
+          <div class="progress-stat__lbl">إجمالي الجلسات</div>
+        </div>
+        <div class="progress-stat">
+          <div class="progress-stat__val" id="total-volume">248k</div>
+          <div class="progress-stat__lbl">حجم تدريب (كجم)</div>
+        </div>
+        <div class="progress-stat">
+          <div class="progress-stat__val" id="avg-duration">52</div>
+          <div class="progress-stat__lbl">متوسط المدة (دقيقة)</div>
+        </div>
+        <div class="progress-stat">
+          <div class="progress-stat__val" id="consistency-pct">80%</div>
+          <div class="progress-stat__lbl">معدل الالتزام</div>
+        </div>
+      </div>
+
+      <!-- بطاقة أفضل الأرقام -->
+      <div class="section-block">
+        <div class="section-hd">
+          <h2 class="section-title">أفضل الأرقام الشخصية</h2>
+        </div>
+        <div id="prs-list">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+      <!-- بطاقة حجم التدريب -->
+      <div class="progress-chart-card">
+        <div class="chart-card-hd">
+          <h3 class="chart-title">حجم التدريب الأسبوعي</h3>
+        </div>
+        <canvas id="chart-volume" height="140"></canvas>
+      </div>
+
+      <!-- العضلات -->
+      <div class="section-block">
+        <div class="section-hd">
+          <h2 class="section-title">توزيع التدريب</h2>
+        </div>
+        <div id="muscle-distribution">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: goals — الأهداف
+    ════════════════════════════════════════════ -->
+    <section id="pg-goals" class="page">
+
+      <div class="page-intro">
+        <h2 class="page-title">الأهداف</h2>
+        <button class="btn-primary btn-sm" id="btn-add-goal">+ هدف جديد</button>
+      </div>
+
+      <div id="goals-list">
+        <!-- يُملأ بالـJS -->
+      </div>
+
+      <div id="goals-empty" class="empty-state" hidden>
+        <div class="empty-state__icon">🎯</div>
+        <h3 class="empty-state__title">حدّد هدفك الأول</h3>
+        <p class="empty-state__desc">الأهداف الواضحة تصنع نتائج حقيقية</p>
+        <button class="btn-primary" id="btn-add-goal-empty">إضافة هدف</button>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: library — مكتبة التمارين
+    ════════════════════════════════════════════ -->
+    <section id="pg-library" class="page">
+
+      <div class="page-intro">
+        <h2 class="page-title">مكتبة التمارين</h2>
+      </div>
+
+      <!-- بحث وتصفية -->
+      <div class="library-search-bar">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" id="library-search" placeholder="ابحث عن تمرين..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="muscle-filter" id="muscle-filter" role="tablist">
+        <button class="chip chip--active" data-muscle="all" role="tab">الكل</button>
+        <button class="chip" data-muscle="chest" role="tab">صدر</button>
+        <button class="chip" data-muscle="back" role="tab">ظهر</button>
+        <button class="chip" data-muscle="shoulders" role="tab">أكتاف</button>
+        <button class="chip" data-muscle="biceps" role="tab">بايسبس</button>
+        <button class="chip" data-muscle="triceps" role="tab">ترايسبس</button>
+        <button class="chip" data-muscle="legs" role="tab">أرجل</button>
+        <button class="chip" data-muscle="core" role="tab">بطن</button>
+        <button class="chip" data-muscle="cardio" role="tab">كارديو</button>
+      </div>
+
+      <div class="exercises-grid" id="library-exercises-grid">
+        <!-- يُملأ بالـJS -->
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: measurements — القياسات
+    ════════════════════════════════════════════ -->
+    <section id="pg-measurements" class="page">
+
+      <div class="page-intro">
+        <h2 class="page-title">القياسات</h2>
+        <button class="btn-primary btn-sm" id="btn-add-measurement">+ قياس جديد</button>
+      </div>
+
+      <!-- ملخص القياسات الحالية -->
+      <div class="measurements-summary" id="measurements-summary">
+        <!-- يُملأ بالـJS -->
+      </div>
+
+      <!-- رسم خطي للوزن -->
+      <div class="progress-chart-card">
+        <div class="chart-card-hd">
+          <h3 class="chart-title">تطور الوزن</h3>
+        </div>
+        <canvas id="chart-measurements" height="140"></canvas>
+      </div>
+
+      <!-- سجل القياسات -->
+      <div class="section-block">
+        <div class="section-hd">
+          <h2 class="section-title">السجل</h2>
+        </div>
+        <div id="measurements-log">
+          <!-- يُملأ بالـJS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE: profile — الملف الشخصي والإعدادات
+    ════════════════════════════════════════════ -->
+    <section id="pg-profile" class="page">
+
+      <div class="profile-hero">
+        <div class="profile-avatar" id="profile-avatar">أ</div>
+        <div class="profile-info">
+          <h2 class="profile-name" id="profile-name-display">أحمد محمد</h2>
+          <p class="profile-level" id="profile-level-display">متوسط • هدف: زيادة القوة</p>
+        </div>
+        <button class="icon-btn" id="btn-edit-profile" aria-label="تعديل الملف">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+      </div>
+
+      <!-- إعدادات سريعة -->
+      <div class="settings-group">
+        <h3 class="settings-group-title">الحساب</h3>
+        <div class="settings-list">
+          <div class="settings-item" data-action="edit-profile">
+            <span class="settings-item__icon">👤</span>
+            <span class="settings-item__label">تعديل البيانات الشخصية</span>
+            <svg class="settings-item__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+          </div>
+          <div class="settings-item" data-action="units">
+            <span class="settings-item__icon">⚖️</span>
+            <span class="settings-item__label">وحدات القياس</span>
+            <span class="settings-item__val" id="units-display">كجم / سم</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="settings-group-title">التطبيق</h3>
+        <div class="settings-list">
+          <div class="settings-item" data-action="theme">
+            <span class="settings-item__icon">🌙</span>
+            <span class="settings-item__label">المظهر</span>
+            <div class="toggle" id="theme-toggle" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+          <div class="settings-item" data-action="rest-timer">
+            <span class="settings-item__icon">⏱️</span>
+            <span class="settings-item__label">مدة الراحة الافتراضية</span>
+            <span class="settings-item__val" id="rest-duration-display">90 ثانية</span>
+          </div>
+          <div class="settings-item" data-action="week-start">
+            <span class="settings-item__icon">📅</span>
+            <span class="settings-item__label">بداية الأسبوع</span>
+            <span class="settings-item__val" id="week-start-display">الأحد</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="settings-group-title">البيانات</h3>
+        <div class="settings-list">
+          <div class="settings-item" data-action="export-data">
+            <span class="settings-item__icon">📤</span>
+            <span class="settings-item__label">تصدير البيانات</span>
+          </div>
+          <div class="settings-item" data-action="import-data">
+            <span class="settings-item__icon">📥</span>
+            <span class="settings-item__label">استيراد البيانات</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-list">
+          <div class="settings-item settings-item--danger" data-action="clear-data">
+            <span class="settings-item__icon">🗑️</span>
+            <span class="settings-item__label">مسح جميع البيانات</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="app-version">قوة v1.0 — نظام تدريب اللياقة البدنية</p>
+
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ── BOTTOM NAVIGATION ── -->
+  <nav id="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item nav-item--active" data-nav="home" aria-label="الرئيسية">
+      <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      <span class="nav-label">الرئيسية</span>
+    </button>
+    <button class="nav-item" data-nav="history" aria-label="السجل">
+      <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+      <span class="nav-label">السجل</span>
+    </button>
+    <!-- زر وسطي بارز -->
+    <button class="nav-item nav-item--cta" data-nav="workout-log" aria-label="تمرين جديد">
+      <div class="nav-cta-circle">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <span class="nav-label">تمرين</span>
+    </button>
+    <button class="nav-item" data-nav="progress" aria-label="التقدم">
+      <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="nav-label">التقدم</span>
+    </button>
+    <button class="nav-item" data-nav="profile" aria-label="الملف الشخصي">
+      <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="nav-label">الملف</span>
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<!-- ============================================================
+     MODALS & DRAWERS (خارج #app لتراكب صحيح)
+============================================================ -->
+
+<!-- ── MODAL: اختيار / بحث تمرين ── -->
+<div class="modal-overlay" id="modal-exercise-picker" hidden role="dialog" aria-modal="true" aria-label="اختيار تمرين">
+  <div class="modal modal--drawer">
+    <div class="modal-hd">
+      <h3 class="modal-title">اختر تمريناً</h3>
+      <button class="icon-btn modal-close" data-modal="modal-exercise-picker" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="search-input-wrap modal-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-input" id="picker-search" placeholder="ابحث..." autocomplete="off">
+    </div>
+    <div class="muscle-filter" id="picker-muscle-filter">
+      <button class="chip chip--active" data-muscle="all">الكل</button>
+      <button class="chip" data-muscle="chest">صدر</button>
+      <button class="chip" data-muscle="back">ظهر</button>
+      <button class="chip" data-muscle="shoulders">أكتاف</button>
+      <button class="chip" data-muscle="biceps">بايسبس</button>
+      <button class="chip" data-muscle="triceps">ترايسبس</button>
+      <button class="chip" data-muscle="legs">أرجل</button>
+      <button class="chip" data-muscle="core">بطن</button>
+    </div>
+    <div class="modal-body" id="picker-list">
+      <!-- يُملأ بالـJS -->
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost btn-block" id="btn-add-custom-ex">+ إضافة تمرين مخصص</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: تمرين مخصص ── -->
+<div class="modal-overlay" id="modal-custom-exercise" hidden role="dialog" aria-modal="true" aria-label="تمرين مخصص">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 class="modal-title">تمرين مخصص</h3>
+      <button class="icon-btn modal-close" data-modal="modal-custom-exercise" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">اسم التمرين</label>
+        <input type="text" class="form-input" id="custom-ex-name" placeholder="مثال: بارال كيبل للبايسبس">
+      </div>
+      <div class="form-group">
+        <label class="form-label">العضلة الأساسية</label>
+        <select class="form-select" id="custom-ex-muscle">
+          <option value="chest">صدر</option>
+          <option value="back">ظهر</option>
+          <option value="shoulders">أكتاف</option>
+          <option value="biceps">بايسبس</option>
+          <option value="triceps">ترايسبس</option>
+          <option value="legs">أرجل</option>
+          <option value="core">بطن</option>
+          <option value="cardio">كارديو</option>
+          <option value="other">أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">نوع المعدات</label>
+        <select class="form-select" id="custom-ex-equipment">
+          <option value="barbell">بار</option>
+          <option value="dumbbell">دمبل</option>
+          <option value="cable">كيبل</option>
+          <option value="machine">جهاز</option>
+          <option value="bodyweight">وزن جسم</option>
+          <option value="other">أخرى</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" data-modal="modal-custom-exercise">إلغاء</button>
+      <button class="btn-primary" id="btn-save-custom-ex">إضافة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: تفاصيل تمرين من المكتبة ── -->
+<div class="modal-overlay" id="modal-exercise-detail" hidden role="dialog" aria-modal="true" aria-label="تفاصيل التمرين">
+  <div class="modal modal--drawer">
+    <div class="modal-hd">
+      <h3 class="modal-title" id="detail-ex-name">ضغط صدر بالبار</h3>
+      <button class="icon-btn modal-close" data-modal="modal-exercise-detail" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body" id="detail-ex-body">
+      <!-- يُملأ بالـJS -->
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary btn-block" id="btn-add-from-detail">إضافة للتمرين</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: هدف جديد / تعديل هدف ── -->
+<div class="modal-overlay" id="modal-goal" hidden role="dialog" aria-modal="true" aria-label="هدف">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 class="modal-title" id="modal-goal-title">هدف جديد</h3>
+      <button class="icon-btn modal-close" data-modal="modal-goal" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">اسم الهدف</label>
+        <input type="text" class="form-input" id="goal-name" placeholder="مثال: الوصول إلى 80 كجم">
+      </div>
+      <div class="form-group">
+        <label class="form-label">نوع الهدف</label>
+        <select class="form-select" id="goal-type">
+          <option value="weight">وزن الجسم</option>
+          <option value="lose_weight">خسارة وزن</option>
+          <option value="muscle">زيادة كتلة عضلية</option>
+          <option value="bodyfat">نسبة الدهون</option>
+          <option value="lift">رفع وزن في تمرين</option>
+          <option value="sessions">عدد تمارين أسبوعية</option>
+          <option value="streak">الالتزام بعدد أسابيع</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">القيمة الحالية</label>
+          <input type="number" class="form-input" id="goal-current" placeholder="0" inputmode="decimal">
+        </div>
+        <div class="form-group">
+          <label class="form-label">القيمة المستهدفة</label>
+          <input type="number" class="form-input" id="goal-target" placeholder="80" inputmode="decimal">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">تاريخ الإنجاز المتوقع</label>
+        <input type="date" class="form-input" id="goal-deadline">
+      </div>
+      <input type="hidden" id="goal-edit-id">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" data-modal="modal-goal">إلغاء</button>
+      <button class="btn-primary" id="btn-save-goal">حفظ الهدف</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: قياس جديد ── -->
+<div class="modal-overlay" id="modal-measurement" hidden role="dialog" aria-modal="true" aria-label="قياس جديد">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 class="modal-title">قياس جديد</h3>
+      <button class="icon-btn modal-close" data-modal="modal-measurement" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">التاريخ</label>
+        <input type="date" class="form-input" id="meas-date">
+      </div>
+      <div class="measurements-form-grid">
+        <div class="form-group">
+          <label class="form-label">الوزن (كجم)</label>
+          <input type="number" class="form-input" id="meas-weight" inputmode="decimal" placeholder="80">
+        </div>
+        <div class="form-group">
+          <label class="form-label">نسبة الدهون (%)</label>
+          <input type="number" class="form-input" id="meas-bodyfat" inputmode="decimal" placeholder="15">
+        </div>
+        <div class="form-group">
+          <label class="form-label">محيط الذراع (سم)</label>
+          <input type="number" class="form-input" id="meas-arm" inputmode="decimal" placeholder="38">
+        </div>
+        <div class="form-group">
+          <label class="form-label">محيط الصدر (سم)</label>
+          <input type="number" class="form-input" id="meas-chest" inputmode="decimal" placeholder="100">
+        </div>
+        <div class="form-group">
+          <label class="form-label">محيط الخصر (سم)</label>
+          <input type="number" class="form-input" id="meas-waist" inputmode="decimal" placeholder="85">
+        </div>
+        <div class="form-group">
+          <label class="form-label">محيط الفخذ (سم)</label>
+          <input type="number" class="form-input" id="meas-thigh" inputmode="decimal" placeholder="58">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ملاحظات</label>
+        <textarea class="form-input form-textarea" id="meas-notes" placeholder="أي ملاحظات..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" data-modal="modal-measurement">إلغاء</button>
+      <button class="btn-primary" id="btn-save-measurement">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: إنشاء / تعديل نظام تدريبي ── -->
+<div class="modal-overlay" id="modal-program-builder" hidden role="dialog" aria-modal="true" aria-label="بناء نظام تدريبي">
+  <div class="modal modal--drawer">
+    <div class="modal-hd">
+      <h3 class="modal-title" id="program-builder-title">نظام تدريبي جديد</h3>
+      <button class="icon-btn modal-close" data-modal="modal-program-builder" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body" id="program-builder-body">
+      <div class="form-group">
+        <label class="form-label">اسم النظام</label>
+        <input type="text" class="form-input" id="prog-name" placeholder="مثال: نظامي المخصص">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">أيام التدريب</label>
+          <select class="form-select" id="prog-days">
+            <option value="3">3 أيام</option>
+            <option value="4">4 أيام</option>
+            <option value="5">5 أيام</option>
+            <option value="6">6 أيام</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الهدف</label>
+          <select class="form-select" id="prog-goal">
+            <option value="strength">قوة</option>
+            <option value="hypertrophy">ضخامة</option>
+            <option value="fat_loss">حرق دهون</option>
+            <option value="endurance">تحمل</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">مستوى الصعوبة</label>
+        <div class="btn-group" id="prog-level-group">
+          <button class="chip" data-val="beginner">مبتدئ</button>
+          <button class="chip chip--active" data-val="intermediate">متوسط</button>
+          <button class="chip" data-val="advanced">متقدم</button>
+        </div>
+      </div>
+      <input type="hidden" id="prog-edit-id">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" data-modal="modal-program-builder">إلغاء</button>
+      <button class="btn-primary" id="btn-save-program">حفظ النظام</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: تفاصيل نظام تدريبي ── -->
+<div class="modal-overlay" id="modal-program-detail" hidden role="dialog" aria-modal="true" aria-label="تفاصيل النظام التدريبي">
+  <div class="modal modal--drawer">
+    <div class="modal-hd">
+      <h3 class="modal-title" id="prog-detail-name"></h3>
+      <button class="icon-btn modal-close" data-modal="modal-program-detail" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body" id="prog-detail-body">
+      <!-- يُملأ بالـJS -->
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" id="btn-customize-program">تخصيص</button>
+      <button class="btn-primary" id="btn-activate-program">تفعيل النظام</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: تعديل الملف الشخصي ── -->
+<div class="modal-overlay" id="modal-profile-edit" hidden role="dialog" aria-modal="true" aria-label="تعديل الملف الشخصي">
+  <div class="modal modal--drawer">
+    <div class="modal-hd">
+      <h3 class="modal-title">تعديل الملف الشخصي</h3>
+      <button class="icon-btn modal-close" data-modal="modal-profile-edit" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">الاسم</label>
+        <input type="text" class="form-input" id="edit-name" placeholder="اسمك">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">العمر</label>
+          <input type="number" class="form-input" id="edit-age" inputmode="numeric" placeholder="25">
+        </div>
+        <div class="form-group">
+          <label class="form-label">الجنس</label>
+          <select class="form-select" id="edit-gender">
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">الطول (سم)</label>
+          <input type="number" class="form-input" id="edit-height" inputmode="numeric" placeholder="175">
+        </div>
+        <div class="form-group">
+          <label class="form-label">الوزن (كجم)</label>
+          <input type="number" class="form-input" id="edit-weight" inputmode="decimal" placeholder="80">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">مستوى الخبرة</label>
+        <select class="form-select" id="edit-level">
+          <option value="beginner">مبتدئ (أقل من سنة)</option>
+          <option value="intermediate">متوسط (1-3 سنوات)</option>
+          <option value="advanced">متقدم (+3 سنوات)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الهدف الأساسي</label>
+        <select class="form-select" id="edit-main-goal">
+          <option value="strength">زيادة القوة</option>
+          <option value="hypertrophy">زيادة الكتلة العضلية</option>
+          <option value="fat_loss">حرق الدهون</option>
+          <option value="endurance">تحسين التحمل</option>
+          <option value="general">لياقة عامة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">أيام التدريب المتاحة أسبوعياً</label>
+        <select class="form-select" id="edit-weekly-days">
+          <option value="3">3 أيام</option>
+          <option value="4">4 أيام</option>
+          <option value="5">5 أيام</option>
+          <option value="6">6 أيام</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" data-modal="modal-profile-edit">إلغاء</button>
+      <button class="btn-primary" id="btn-save-profile">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: ملخص إنهاء التمرين ── -->
+<div class="modal-overlay" id="modal-workout-summary" hidden role="dialog" aria-modal="true" aria-label="ملخص التمرين">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 class="modal-title">🎉 تمرين مكتمل!</h3>
+    </div>
+    <div class="modal-body" id="summary-body">
+      <!-- يُملأ بالـJS -->
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" id="btn-discard-session">تجاهل</button>
+      <button class="btn-primary" id="btn-save-session">حفظ التمرين</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: تأكيد ── -->
+<div class="modal-overlay" id="modal-confirm" hidden role="dialog" aria-modal="true" aria-label="تأكيد">
+  <div class="modal modal--sm">
+    <div class="modal-body">
+      <p class="confirm-msg" id="confirm-msg">هل أنت متأكد؟</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" id="btn-confirm-cancel">إلغاء</button>
+      <button class="btn-danger" id="btn-confirm-ok">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST / SNACKBAR ── -->
+<div id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-icon"></span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ── ONBOARDING (مستخدم جديد) ── -->
+<div class="modal-overlay" id="modal-onboarding" hidden role="dialog" aria-modal="true" aria-label="مرحباً">
+  <div class="modal modal--onboard">
+    <div class="onboard-step" id="onboard-step-1">
+      <div class="onboard-graphic">💪</div>
+      <h2 class="onboard-title">مرحباً في قوة</h2>
+      <p class="onboard-desc">نظام تتبع تدريبك الشخصي. سجّل تمارينك، تابع تقدمك، وحقق أهدافك.</p>
+      <div class="form-group">
+        <label class="form-label">ما اسمك؟</label>
+        <input type="text" class="form-input" id="onboard-name" placeholder="اسمك الكريم">
+      </div>
+      <div class="form-group">
+        <label class="form-label">ما هدفك الأساسي؟</label>
+        <select class="form-select" id="onboard-goal">
+          <option value="strength">زيادة القوة</option>
+          <option value="hypertrophy">زيادة الكتلة العضلية</option>
+          <option value="fat_loss">حرق الدهون</option>
+          <option value="general">لياقة عامة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">مستوى خبرتك؟</label>
+        <select class="form-select" id="onboard-level">
+          <option value="beginner">مبتدئ (أقل من سنة)</option>
+          <option value="intermediate">متوسط (1-3 سنوات)</option>
+          <option value="advanced">متقدم (+3 سنوات)</option>
+        </select>
+      </div>
+      <button class="btn-primary btn-block" id="btn-onboard-done">ابدأ رحلتك 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<script src="app.js"></script>
+</body>
+</html>
